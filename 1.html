@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekomendasi Pakan Kucing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Gaya dasar */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        /* Header */
+        header {
+            background-color: #004085;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        /* Bagian pencarian */
+        .search-section {
+            background-color: #fff;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .search-box {
+            width: 70%;
+            padding: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .search-button {
+            padding: 0.5rem 1rem;
+            background-color: #004085;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Bagian hasil dan filter */
+        .results-section {
+            padding: 2rem;
+            display: none; /* Menyembunyikan bagian hasil di awal */
+        }
+
+        .filter-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .filter-group {
+            background-color: #f9f9f9;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .filter-group h3 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .product-item {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .product-item img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Tombol reset */
+        .reset-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .reset-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Pencarian Produk</h1>
+    </header>
+
+    <section class="search-section">
+        <form id="searchForm">
+            <input type="text" id="searchBox" class="search-box" placeholder="Cari produk...">
+            <button type="submit" class="search-button">Cari</button>
+        </form>
+    </section>
+
+    <section id="resultsSection" class="results-section">
+        <h2>Hasil Pencarian</h2>
+        
+        <div class="filter-container">
+            <div class="filter-group">
+                <h3>Merk</h3>
+                <div id="merkFilter"></div>
+            </div>
+            <div class="filter-group">
+                <h3>Rasa</h3>
+                <div id="rasaFilter"></div>
+            </div>
+            <div class="filter-group">
+                <h3>Kategori</h3>
+                <div id="kategoriFilter"></div>
+            </div>
+            <div class="filter-group">
+                <h3>Harga</h3>
+                <select id="priceFilter">
+                    <option value="all">Semua Harga</option>
+                    <option value="0-30000">Rp 0 - Rp 30.000</option>
+                    <option value="30001-50000">Rp 30.001 - Rp 50.000</option>
+                    <option value="50001-70000">Rp 50.001 - Rp 70.000</option>
+                    <option value="70001-100000">Rp 70.001 - Rp 100.000</option>
+                    <option value="100001+">Lebih dari Rp 100.000</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <h3>Rating</h3>
+                <select id="ratingFilter">
+                    <option value="all">Semua Rating</option>
+                    <option value="5">5 Bintang</option>
+                    <option value="4">4 Bintang & Up</option>
+                    <option value="3">3 Bintang & Up</option>
+                    <option value="2">2 Bintang & Up</option>
+                    <option value="1">1 Bintang & Up</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <h3>Urutkan</h3>
+                <select id="sortFilter">
+                    <option value="default">Default</option>
+                    <option value="priceAsc">Harga Terendah</option>
+                    <option value="priceDesc">Harga Tertinggi</option>
+                    <option value="ratingAsc">Rating Terendah</option>
+                    <option value="ratingDesc">Rating Tertinggi</option>
+                </select>
+            </div>
+        </div>
+
+        <button id="resetFilters" class="reset-button">Reset Filter</button>
+
+        <div id="productGrid" class="product-grid">
+            <!-- Produk akan ditampilkan di sini -->
+        </div>
+    </section>
+
+    <script>
+    // Data produk
+    const products = [
+        {name: 'Oricat', merk: 'Oricat', rasa: 'Tuna', kategori: 'Adult', harga: 45000, klasifikasi: 'Tidak Laris', rating: 3, image: 'img/r1.jpg'},
+        {name: 'Oricat', merk: 'Oricat', rasa: 'Salmon', kategori: 'Adult', harga: 47000, klasifikasi: 'Tidak Laris', rating: 2, image: 'img/r2.jpg'},
+        {name: 'Felibite', merk: 'Felibite', rasa: 'Tuna', kategori: 'Adult', harga: 50000, klasifikasi: 'Laris', rating: 5, image: 'img/r3.jpg'},
+        {name: 'Felibite', merk: 'Felibite', rasa: 'Salmon', kategori: 'Adult', harga: 52000, klasifikasi: 'Laris', rating: 4, image: 'img/r4.jpg'},
+        {name: 'Cat Choize', merk: 'Cat Choize', rasa: 'Salmon', kategori: 'Adult', harga: 48000, klasifikasi: 'Tidak Laris', rating: 2, image: 'img/r5.jpg'},
+        {name: 'Cat Choize', merk: 'Cat Choize', rasa: 'Tuna', kategori: 'Adult', harga: 46000, klasifikasi: 'Laris', rating: 4, image: 'img/r6.jpg'},
+        {name: 'Bolt', merk: 'Bolt', rasa: 'Salmon', kategori: 'Adult', harga: 55000, klasifikasi: 'Laris', rating: 4, image: 'img/r7.jpg'},
+        {name: 'Bolt', merk: 'Bolt', rasa: 'Tuna', kategori: 'Adult', harga: 53000, klasifikasi: 'Laris', rating: 5, image: 'img/r8.jpg'},
+        {name: 'Excel', merk: 'Excel', rasa: 'Tuna', kategori: 'Adult', harga: 51000, klasifikasi: 'Laris', rating: 5, image: 'img/r9.jpg'},
+        {name: 'Excel', merk: 'Excel', rasa: 'Chicken', kategori: 'Adult', harga: 49000, klasifikasi: 'Tidak Laris', rating: 3, image: 'img/r10.jpg'},
+        {name: 'Markotop', merk: 'Markotop', rasa: 'Tuna', kategori: 'Adult', harga: 75000, klasifikasi: 'Tidak Laris', rating: 2, image: 'img/r11.jpg'},
+        {name: 'Markotop', merk: 'Markotop', rasa: 'Chicken', kategori: 'Adult', harga: 78000, klasifikasi: 'Tidak Laris', rating: 1, image: 'img/r12.jpg'},
+        {name: 'Nice', merk: 'Nice', rasa: 'Tuna', kategori: 'Adult', harga: 72000, klasifikasi: 'Tidak Laris', rating: 2, image: 'img/r13.jpg'},
+        {name: 'Whiskas', merk: 'Whiskas', rasa: 'Tuna', kategori: 'Kitten', harga: 40000, klasifikasi: 'Laris', rating: 4, image: 'img/r14.jpg'},
+        {name: 'Whiskas', merk: 'Whiskas', rasa: 'Salmon', kategori: 'Kitten', harga: 42000, klasifikasi: 'Laris', rating: 4, image: 'img/r15.jpg'},
+        {name: 'Me-O', merk: 'Me-O', rasa: 'Tuna', kategori: 'Kitten', harga: 38000, klasifikasi: 'Laris', rating: 4, image: 'img/r16.jpg'},
+        {name: 'Me-O', merk: 'Me-O', rasa: 'Salmon', kategori: 'Kitten', harga: 39000, klasifikasi: 'Tidak Laris', rating: 2, image: 'img/r17.jpg'},
+        {name: 'Lifecat', merk: 'Lifecat', rasa: 'Salmon', kategori: 'Adult', harga: 35000, klasifikasi: 'Tidak Laris', rating: 3, image: 'img/r18.jpg'},
+        {name: 'Lifecat', merk: 'Lifecat', rasa: 'Chicken', kategori: 'Kitten', harga: 33000, klasifikasi: 'Tidak Laris', rating: 3, image: 'img/r19.jpg'},
+        {name: 'Lifecat', merk: 'Lifecat', rasa: 'Tuna', kategori: 'Kitten', harga: 34000, klasifikasi: 'Tidak Laris', rating: 2, image: 'img/r20.jpg'}
+    ];
+// Mengambil elemen dari DOM
+const searchForm = document.getElementById('searchForm');
+const searchBox = document.getElementById('searchBox');
+const resultsSection = document.getElementById('resultsSection');
+const productGrid = document.getElementById('productGrid');
+const merkFilter = document.getElementById('merkFilter');
+const rasaFilter = document.getElementById('rasaFilter');
+const kategoriFilter = document.getElementById('kategoriFilter');
+const priceFilter = document.getElementById('priceFilter');
+const ratingFilter = document.getElementById('ratingFilter');
+const resetFilters = document.getElementById('resetFilters');
+const sortFilter = document.getElementById('sortFilter');
+
+// Menampilkan produk
+function displayProducts(filteredProducts) {
+    productGrid.innerHTML = '';
+    filteredProducts.forEach(product => {
+        const productItem = document.createElement('div');
+        productItem.classList.add('product-item');
+        productItem.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+            <h4>${product.name}</h4>
+            <p>Merk: ${product.merk}</p>
+            <p>Rasa: ${product.rasa}</p>
+            <p>Kategori: ${product.kategori}</p>
+            <p>Harga: Rp ${product.harga}</p>
+            <p>Rating: ${'★'.repeat(product.rating)}${'☆'.repeat(5 - product.rating)}</p>
+        `;
+        productGrid.appendChild(productItem);
+    });
+}
+
+// Mengisi filter merk
+function populateFilters() {
+    const uniqueMerks = [...new Set(products.map(product => product.merk))];
+    uniqueMerks.forEach(merk => {
+        const label = document.createElement('label');
+        label.innerHTML = `
+            <input type="checkbox" class="merkCheckbox" value="${merk}"> ${merk}
+        `;
+        merkFilter.appendChild(label);
+    });
+
+    const uniqueRasas = [...new Set(products.map(product => product.rasa))];
+    uniqueRasas.forEach(rasa => {
+        const label = document.createElement('label');
+        label.innerHTML = `
+            <input type="checkbox" class="rasaCheckbox" value="${rasa}"> ${rasa}
+        `;
+        rasaFilter.appendChild(label);
+    });
+
+    const uniqueKategoris = [...new Set(products.map(product => product.kategori))];
+    uniqueKategoris.forEach(kategori => {
+        const label = document.createElement('label');
+        label.innerHTML = `
+            <input type="checkbox" class="kategoriCheckbox" value="${kategori}"> ${kategori}
+        `;
+        kategoriFilter.appendChild(label);
+    });
+}
+
+// Menerapkan filter
+function applyFilters() {
+    const searchTerm = searchBox.value.toLowerCase();
+    const selectedMerks = Array.from(document.querySelectorAll('.merkCheckbox:checked')).map(el => el.value);
+    const selectedRasas = Array.from(document.querySelectorAll('.rasaCheckbox:checked')).map(el => el.value);
+    const selectedKategoris = Array.from(document.querySelectorAll('.kategoriCheckbox:checked')).map(el => el.value);
+    const priceRange = priceFilter.value;
+    const ratingValue = ratingFilter.value;
+
+    const filteredProducts = products.filter(product => {
+        const matchesSearch = product.name.toLowerCase().includes(searchTerm);
+        const matchesMerk = selectedMerks.length === 0 || selectedMerks.includes(product.merk);
+        const matchesRasa = selectedRasas.length === 0 || selectedRasas.includes(product.rasa);
+        const matchesKategori = selectedKategoris.length === 0 || selectedKategoris.includes(product.kategori);
+
+        let matchesPrice = true;
+        if (priceRange !== 'all') {
+            const priceParts = priceRange.split('-');
+            if (priceParts.length === 1) {
+                matchesPrice = product.harga > parseInt(priceParts[0]);
+            } else {
+                matchesPrice = product.harga >= parseInt(priceParts[0]) && product.harga <= parseInt(priceParts[1]);
+            }
+        }
+
+        let matchesRating = true;
+        if (ratingValue !== 'all') {
+            matchesRating = product.rating >= parseInt(ratingValue);
+        }
+
+        return matchesSearch && matchesMerk && matchesRasa && matchesKategori && matchesPrice && matchesRating;
+    });
+
+    // Mengurutkan produk berdasarkan filter
+    if (sortFilter.value === 'priceAsc') {
+        filteredProducts.sort((a, b) => a.harga - b.harga);
+    } else if (sortFilter.value === 'priceDesc') {
+        filteredProducts.sort((a, b) => b.harga - a.harga);
+    } else if (sortFilter.value === 'ratingAsc') {
+        filteredProducts.sort((a, b) => a.rating - b.rating);
+    } else if (sortFilter.value === 'ratingDesc') {
+        filteredProducts.sort((a, b) => b.rating - a.rating);
+    }
+
+    displayProducts(filteredProducts);
+}
+
+// Panggil populateFilters hanya sekali saat halaman dimuat
+document.addEventListener('DOMContentLoaded', () => {
+    populateFilters();
+});
+
+// Menangani pencarian
+searchForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    resultsSection.style.display = 'block'; // Menampilkan bagian hasil
+    applyFilters(); // Panggil applyFilters saat pencarian dilakukan
+});
+
+// Mengubah filter
+merkFilter.addEventListener('change', applyFilters);
+rasaFilter.addEventListener('change', applyFilters);
+kategoriFilter.addEventListener('change', applyFilters);
+priceFilter.addEventListener('change', applyFilters);
+ratingFilter.addEventListener('change', applyFilters);
+sortFilter.addEventListener('change', applyFilters);
+
+// Reset filter
+resetFilters.addEventListener('click', () => {
+    // Reset semua filter
+    document.querySelectorAll('.merkCheckbox').forEach(el => el.checked = false);
+    document.querySelectorAll('.rasaCheckbox').forEach(el => el.checked = false);
+    document.querySelectorAll('.kategoriCheckbox').forEach(el => el.checked = false);
+    priceFilter.value = 'all';
+    ratingFilter.value = 'all';
+    sortFilter.value = 'default';
+    searchBox.value = '';
+    applyFilters(); // Refresh produk
+});
+
+</script>
+</body>
+</html>

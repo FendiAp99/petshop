@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Pakan Kucing</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+    <style>
+        :root {
+            --background-light: #f4f4f4;
+            --text-dark: #333;
+            --text-light: #fff;
+            --primary-dark-blue: #003366;
+            --secondary-blue: #99ccff;
+            --primary-light-blue: #66b3ff;
+            --accent-orange: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* Styling untuk body */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+        }
+        
+        /* Styling untuk header */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--text-light);
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+        
+        header:hover {
+            background: linear-gradient(135deg, var(--primary-dark-blue) 0%, var(--primary-light-blue) 100%);
+        }
+        
+        .navbar {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .navbar li {
+            margin: 0 20px;
+        }
+        
+        .navbar a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s, transform 0.3s, opacity 0.3s;
+        }
+        
+        .navbar a:hover,
+        .navbar a:active {
+            color: var(--secondary-blue);
+            opacity: 0.8;
+            transform: scale(1.1);
+        }
+        
+        .navbar i {
+            margin-right: 8px;
+            font-size: 1.4em;
+        }   
+        
+        /* Styling untuk FAQ section */
+        .faq {
+            max-width: 800px;
+            margin: 5rem auto 2rem auto;
+            padding: 1rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faq h2 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #ddd;
+            padding: 1rem 0;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        
+        .faq-item h3 {
+            font-size: 1.25rem;
+            color: #555;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+        
+        .faq-item i {
+            margin-right: 10px;
+            color: #f39c12;
+        }
+        
+        .faq-item p {
+            margin-top: 0.5rem;
+            color: #666;
+        }
+        
+        /* Styling untuk footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--text-light);
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            border-top: 1px solid var(--primary-dark-blue);
+        }
+        
+        footer .social-media {
+            margin-bottom: 20px;
+        }
+        
+        footer .social-media a {
+            color: var(--text-light);
+            margin: 0 15px;
+            font-size: 1.8em;
+            transition: color 0.3s;
+        }
+        
+        footer .social-media a:hover {
+            color: var(--primary-light-blue);
+        }
+        
+        footer .footer-info {
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+        
+        footer .footer-info p {
+            margin: 10px 0;
+        }
+        
+        footer .footer-info a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+            font-weight: bold;
+        }
+        
+        footer .footer-info a:hover {
+            color: var(--accent-orange);
+        }
+        
+</style>
+
+</head>
+<body>
+        <!-- Navbar -->
+        <header>
+            <nav>
+                <ul class="navbar">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Beranda</a></li>
+                    <li><a href="search.html"><i class="fas fa-store"></i> Produk</a></li>
+                    <li><a href="#"><i class="fas fa-info-circle"></i> Tentang</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> Kontak</a></li>
+                </ul>
+            </nav>
+        </header>
+    
+        <!-- FAQ Section -->
+        <section class="faq">
+            <h2>Pertanyaan yang Sering Diajukan</h2>
+            <div class="faq-item">
+                <h3><i class="fas fa-question-circle"></i> Bagaimana memilih pakan yang tepat untuk kucing saya?</h3>
+                <p>Pilih pakan berdasarkan usia, berat badan, dan kondisi kesehatan kucing Anda. Konsultasikan dengan dokter hewan untuk rekomendasi terbaik.</p>
+            </div>
+            <div class="faq-item">
+                <h3><i class="fas fa-question-circle"></i> Berapa kali sehari saya harus memberi makan kucing saya?</h3>
+                <p>Kucing dewasa umumnya diberi makan 2-3 kali sehari, sementara anak kucing mungkin memerlukan makan lebih sering.</p>
+            </div>
+            <div class="faq-item">
+                <h3><i class="fas fa-question-circle"></i> Apa jenis pakan yang paling baik untuk kucing saya?</h3>
+                <p>Jenis pakan tergantung pada usia, kesehatan, dan kebutuhan khusus kucing Anda. Untuk rekomendasi terbaik, konsultasikan dengan dokter hewan.</p>
+            </div>
+            <div class="faq-item">
+                <h3><i class="fas fa-question-circle"></i> Apakah ada pakan khusus untuk kucing dengan masalah kesehatan?</h3>
+                <p>Ya, ada pakan khusus untuk kondisi seperti obesitas, diabetes, dan alergi. Konsultasikan dengan dokter hewan sebelum membeli.</p>
+            </div>
+            <div class="faq-item">
+                <h3><i class="fas fa-question-circle"></i> Berapa banyak pakan yang harus diberikan pada kucing setiap hari?</h3>
+                <p>Jumlah pakan bergantung pada usia, berat badan, dan tingkat aktivitas. Ikuti panduan di kemasan atau konsultasikan dengan dokter hewan.</p>
+            </div>
+            <div class="faq-item">
+                <h3><i class="fas fa-question-circle"></i> Apakah boleh mencampur pakan basah dan kering?</h3>
+                <p>Ya, mencampur pakan basah dan kering bisa membantu meningkatkan nafsu makan dan memberikan nutrisi yang seimbang.</p>
+            </div>
+            <div class="faq-item">
+                <h3><i class="fas fa-question-circle"></i> Bagaimana cara mengetahui jika kucing saya alergi terhadap jenis pakan tertentu?</h3>
+                <p>Gejala alergi biasanya meliputi gatal-gatal, muntah, atau diare. Segera hentikan pakan tersebut dan konsultasikan dengan dokter hewan.</p>
+            </div>
+            <!-- Tambahkan lebih banyak pertanyaan dan jawaban -->
+        </section>
+    
+        <!-- Footer -->
+        <footer>
+            <div class="social-media">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="footer-info">
+                <p>&copy; 2024 Rekomendasi Pakan Kucing. All Rights Reserved.</p>
+                <a href="#">Kebijakan Privasi</a> | <a href="#">Syarat dan Ketentuan</a>
+            </div>
+        </footer>
+    </body>
+    </html>
+    

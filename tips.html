@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pentingnya Grooming Rutin untuk Kucing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        :root {
+            --background-light: #f4f4f4;
+            --text-dark: #333;
+            --text-light: #fff;
+            --primary-dark-blue: #003366;
+            --secondary-blue: #99ccff;
+            --primary-light-blue: #66b3ff;
+            --accent-orange: #f39c12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--text-light);
+            padding: 15px 0;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 2rem;
+        }
+
+        .navbar {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .navbar li {
+            margin: 0 20px;
+        }
+        
+        .navbar a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s, transform 0.3s, opacity 0.3s;
+        }
+        
+        .navbar a:hover,
+        .navbar a:active {
+            color: #99ccff;
+            opacity: 0.7;
+            transform: scale(1.1);
+        }
+        
+        .navbar i {
+            margin-right: 8px;
+            font-size: 1.4em;
+        }      
+
+
+        /* Main Content Styling */
+        .container {
+            max-width: 1200px;
+            margin: 100px auto 40px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .container img {
+            width: 80%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 5px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .content h2 {
+            margin-top: 20px;
+            color: var(--primary-dark-blue);
+            font-size: 2rem;
+        }
+
+        .content p {
+            margin: 20px 0;
+            line-height: 1.6;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .content h3 {
+            margin-top: 30px;
+            color: var(--primary-dark-blue);
+            font-size: 1.5rem;
+        }
+
+        /* Sumber Section */
+        .sources {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: var(--background-light);
+            border-left: 4px solid var(--primary-dark-blue);
+            border-radius: 10px;
+        }
+
+        .sources h4 {
+            color: var(--primary-dark-blue);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .sources ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .sources ul li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .sources ul li a {
+            color: var(--primary-dark-blue);
+            text-decoration: none;
+        }
+
+        .sources ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--text-light);
+            padding: 40px 20px; /* Tambah padding untuk ruang yang lebih luas */
+            text-align: center;
+            position: relative; /* Menjaga agar shadow terlihat dengan benar */
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8); /* Shadow lebih halus */
+            border-top: 1px solid var(--primary-dark-blue); /* Garis tipis di atas footer */
+        }
+        
+        footer .social-media {
+            margin-bottom: 20px;
+        }
+        
+        footer .social-media a {
+            color: var(--text-light);
+            margin: 0 15px; /* Tambah jarak antar ikon */
+            font-size: 1.8em; /* Ukuran ikon lebih besar */
+            transition: color 0.3s;
+        }
+        
+        footer .social-media a:hover {
+            color: var(--primary-light-blue);
+        }
+        
+        footer .footer-info {
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+        
+        footer .footer-info p {
+            margin: 10px 0; /* Jarak antara paragraf dan elemen lain */
+        }
+        
+        footer .footer-info a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+            font-weight: bold; /* Menonjolkan link */
+        }
+        
+        footer .footer-info a:hover {
+            color: var(--accent-orange);
+        }
+
+        @media (max-width: 768px) {
+            .search-hero-content {
+                padding: 20px;
+            }
+
+            .filter-container {
+                grid-template-columns: 1fr;
+            }
+
+            .product-wrapper {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            footer .social-media a {
+                margin: 0 10px;
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <ul class="navbar">
+                <li><a href="index.html"><i class="fas fa-home"></i> Beranda</a></li>
+                <li><a href="search.html"><i class="fas fa-store"></i> Produk</a></li>
+                <li><a href="#"><i class="fas fa-info-circle"></i> Tentang</a></li>
+                <li><a href="#"><i class="fas fa-phone"></i> Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Article Section -->
+    <div class="container">
+        <img src="img/grooming.jpg" alt="Grooming Kucing">
+        <div class="content">
+            <h2>Pentingnya Grooming Rutin untuk Kucing Anda</h2>
+            <p>Grooming rutin sangat penting bagi kucing Anda. Selain membuat kucing terlihat lebih bersih dan rapi, grooming juga berperan penting dalam menjaga kesehatan kulit dan bulu kucing. Berikut adalah beberapa alasan mengapa grooming rutin sangat penting:</p>
+
+            <h3>1. Mencegah Masalah Kulit</h3>
+            <p>Grooming secara rutin membantu membersihkan kulit dari kotoran, debu, dan minyak yang dapat menumpuk. Ini juga dapat mencegah iritasi dan infeksi pada kulit, serta mengurangi risiko masalah kesehatan seperti dermatitis.</p>
+
+            <h3>2. Mengurangi Rambut Rontok</h3>
+            <p>Menyisir bulu kucing secara rutin membantu menghilangkan rambut mati, mengurangi jumlah bulu yang tersebar di sekitar rumah. Selain itu, grooming juga mencegah terbentuknya gumpalan bulu yang dapat tertelan oleh kucing dan menyebabkan masalah pencernaan.</p>
+
+            <h3>3. Memantau Kondisi Kesehatan Kucing</h3>
+            <p>Saat melakukan grooming, Anda juga bisa memeriksa kondisi kesehatan kucing secara keseluruhan. Anda dapat mendeteksi tanda-tanda awal masalah kesehatan seperti luka, benjolan, atau tanda-tanda infeksi yang mungkin tidak terlihat pada pandangan pertama.</p>
+
+            <h3>4. Memperkuat Ikatan dengan Kucing</h3>
+            <p>Grooming juga merupakan momen berharga untuk memperkuat ikatan antara Anda dan kucing peliharaan Anda. Kucing akan merasa lebih nyaman dan percaya dengan pemiliknya ketika grooming dilakukan dengan lembut dan penuh kasih sayang.</p>
+
+            <p>Dengan grooming rutin, kucing Anda akan merasa lebih nyaman, terlihat lebih bersih, dan tetap sehat. Mulailah menjadwalkan sesi grooming rutin untuk kucing kesayangan Anda agar kesehatannya selalu terjaga.</p>
+        </div>
+
+        <!-- Sources Section -->
+        <div class="sources">
+            <h4>Sumber:</h4>
+            <ul>
+                <li><a href="https://www.aspca.org/pet-care/cat-care/cat-grooming-tips" target="_blank">ASPCA: Cat Grooming Tips</a></li>
+                <li><a href="https://www.petmd.com/cat/grooming/evr_ct_why-cat-grooming-is-important" target="_blank">PetMD: Why Cat Grooming is Important</a></li>
+                <li><a href="https://www.vetstreet.com/care/cat-grooming" target="_blank">VetStreet: Cat Grooming Basics</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-media">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <div class="footer-info">
+            <p>&copy; 2024 Rekomendasi Pakan Kucing. All Rights Reserved.</p>
+            <a href="#">Kebijakan Privasi</a> | <a href="#">Syarat dan Ketentuan</a>
+        </div>
+    </footer>
+
+</body>
+</html>

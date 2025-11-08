@@ -1,0 +1,104 @@
+<body>
+    <header>
+        <h1>Pencarian Produk</h1>
+    </header>
+
+    <section class="search-section">
+        <form id="searchForm">
+            <input type="text" id="searchBox" class="search-box" placeholder="Cari produk...">
+            <button type="submit" class="search-button">Cari</button>
+        </form>
+    </section>
+
+    <section id="resultsSection" class="results-section">
+        <h2>Hasil Pencarian</h2>
+        
+        <div id="productGrid" class="product-grid">
+            <!-- Produk akan ditampilkan di sini -->
+        </div>
+    </section>
+
+    <script>
+    // Data produk
+    const products = [
+        {name: 'Oricat', merk: 'Oricat', rasa: 'Tuna', kategori: 'Adult', harga: 45000, rating: 3, image: 'img/r1.jpg'},
+        {name: 'Oricat', merk: 'Oricat', rasa: 'Salmon', kategori: 'Adult', harga: 47000, rating: 2, image: 'img/r2.jpg'},
+        {name: 'Felibite', merk: 'Felibite', rasa: 'Tuna', kategori: 'Adult', harga: 50000, rating: 5, image: 'img/r3.jpg'},
+        {name: 'Felibite', merk: 'Felibite', rasa: 'Salmon', kategori: 'Adult', harga: 52000, rating: 4, image: 'img/r4.jpg'},
+        // Tambahkan produk lainnya...
+    ];
+
+    // Data interaksi pengguna (misalnya rating produk)
+    const userRatings = {
+        user1: { 'Oricat': 5, 'Felibite': 4 },
+        user2: { 'Oricat': 4, 'Felibite': 5 },
+        // Tambahkan rating dari pengguna lain...
+    };
+
+    // Menghitung kesamaan produk menggunakan cosine similarity
+    function calculateCosineSimilarity(item1, item2) {
+        const dotProduct = item1.reduce((sum, rating, idx) => sum + (rating * item2[idx] || 0), 0);
+        const magnitudeA = Math.sqrt(item1.reduce((sum, rating) => sum + rating * rating, 0));
+        const magnitudeB = Math.sqrt(item2.reduce((sum, rating) => sum + rating * rating, 0));
+        return magnitudeA && magnitudeB ? dotProduct / (magnitudeA * magnitudeB) : 0;
+    }
+
+    // Menghasilkan rekomendasi berdasarkan produk yang dipilih
+    function recommendProducts(selectedProduct) {
+        const selectedProductRatings = [];
+        const similarities = [];
+
+        for (const product of products) {
+            if (product.name === selectedProduct.name) continue;
+
+            const ratings = products.map(p => userRatings.user1[p.name] || 0);
+            const similarity = calculateCosineSimilarity(selectedProductRatings, ratings);
+            similarities.push({ product, similarity });
+        }
+
+        similarities.sort((a, b) => b.similarity - a.similarity);
+        return similarities.slice(0, 5).map(item => item.product); // Mengambil 5 rekomendasi teratas
+    }
+
+    // Menampilkan produk
+    function displayProducts(filteredProducts) {
+        const productGrid = document.getElementById('productGrid');
+        productGrid.innerHTML = '';
+
+        filteredProducts.forEach(product => {
+            const productItem = document.createElement('div');
+            productItem.classList.add('product-item');
+            productItem.innerHTML = `
+                <img src="${product.image}" alt="${product.name}">
+                <h4>${product.name}</h4>
+                <p>Merk: ${product.merk}</p>
+                <p>Rasa: ${product.rasa}</p>
+                <p>Kategori: ${product.kategori}</p>
+                <p>Harga: Rp ${product.harga}</p>
+                <p>Rating: ${'★'.repeat(product.rating)}${'☆'.repeat(5 - product.rating)}</p>
+                <button class="recommend-button" data-product='${JSON.stringify(product)}'>Rekomendasi</button>
+            `;
+            productGrid.appendChild(productItem);
+        });
+    }
+
+    // Menangani pencarian
+    const searchForm = document.getElementById('searchForm');
+    searchForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+        const filteredProducts = products.filter(product => product.name.toLowerCase().includes(searchTerm));
+        displayProducts(filteredProducts);
+    });
+
+    // Menangani rekomendasi
+    document.addEventListener('click', (event) => {
+        if (event.target.classList.contains('recommend-button')) {
+            const selectedProduct = JSON.parse(event.target.getAttribute('data-product'));
+            const recommendedProducts = recommendProducts(selectedProduct);
+            displayProducts(recommendedProducts);
+        }
+    });
+
+    </script>
+</body>

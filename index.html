@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekomendasi Pakan Kucing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Variabel Warna */
+        :root {
+            --primary-light-blue: #5bc0de;
+            --primary-dark-blue: #004085;
+            --secondary-blue: #d1ecf1;
+            --accent-orange: #f08a5d;
+            --highlight-orange: #ff5722;
+            --background-light: #e8f4f8;
+            --text-dark: #343a40;
+            --text-light: #ffffff;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-dark-blue) 0%, var(--primary-light-blue) 100%);
+            color: var(--text-light);
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+        
+        header:hover {
+            background: linear-gradient(135deg, var(--primary-dark-blue) 0%, var(--primary-light-blue) 50%);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .navbar {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .navbar li {
+            margin: 0 20px;
+        }
+        
+        .navbar a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s, transform 0.3s;
+        }
+        
+        .navbar a:hover {
+            color: var(--primary-light-blue);
+            transform: scale(1.1);
+        }
+        
+        .navbar i {
+            font-size: 1.4em;
+            margin-right: 5px;
+        }
+        
+        .hamburger {
+            display: none;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+        
+        @media screen and (max-width: 768px) {
+            nav {
+                justify-content: flex-end;
+                padding: 0 20px;
+            }
+        
+            .navbar {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(135deg, var(--primary-dark-blue) 0%, var(--primary-light-blue) 50%);
+                box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            }
+        
+            .navbar.active {
+                display: flex;
+            }
+        
+            .navbar li {
+                margin: 10px 0;
+            }
+        
+            .navbar a {
+                justify-content: center;
+            }
+        
+            .hamburger { 
+                display: block;
+            }
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero-content {
+            color: var(--text-light);
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 80%;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--accent-orange);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            transition: background-color 0.3s;
+        }
+
+        .hero-btn:hover {
+            background-color: var(--primary-light-blue);
+        }
+
+        .hero-slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-slideshow img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .hero-slideshow img.active {
+            opacity: 1;
+        }
+
+        .deskripsi {
+            background: linear-gradient(135deg, #f7f7f7, #e8e8e8, #f0f0f0);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1), 0 1px 8px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            max-width: 900px;
+            margin: 60px auto;
+            position: relative;
+            transition: all 0.3s ease-in-out;
+            overflow: hidden;
+        }
+        
+        .deskripsi:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .deskripsi::before,
+        .deskripsi::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="%23ff6f61" d="M290.59 192c-20.18 0-106.82 1.98-162.59 85.95V192c0-52.94-43.06-96-96-96-17.67 0-32 14.33-32 32s14.33 32 32 32c17.64 0 32 14.36 32 32v256c0 35.3 28.7 64 64 64h176c8.84 0 16-7.16 16-16v-16c0-17.67-14.33-32-32-32h-32l128-96v144c0 8.84 7.16 16 16 16h32c8.84 0 16-7.16 16-16V289.86c-10.29 2.67-20.89 4.54-32 4.54-61.81 0-113.52-44.05-125.41-102.4zM448 96h-64l-64-64v134.4c0 53.02 42.98 96 96 96s96-42.98 96-96V32l-64 64zm-72 80c-8.84 0-16-7.16-16-16s7.16-16 16-16 16 7.16 16 16-7.16 16-16 16zm80 0c-8.84 0-16-7.16-16-16s7.16-16 16-16 16 7.16 16 16-7.16 16-16 16z"/></svg>') no-repeat center center;
+            background-size: contain;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .deskripsi::before {
+            top: -100px;
+            left: -100px;
+            transform: rotate(-15deg);
+        }
+        
+        .deskripsi::after {
+            bottom: -100px;
+            right: -100px;
+            transform: rotate(15deg);
+        }
+        
+        .deskripsi p {
+            font-size: 18px;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+            color: #555;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .deskripsi h3 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #ff6f61;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .scroll-btn {
+            background-color: #ff6f61;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .scroll-btn:hover {
+            background-color: #e55a4d;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .cat-icon {
+            font-size: 24px;
+            color: #ff6f61;
+            margin-left: 8px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .scroll-btn {
+            background-color: #f9c67e; /* Warna tombol sesuai dengan aksen warna */
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+        
+        .scroll-btn:hover {
+            background-color: #aacde9; /* Warna sedikit lebih terang saat hover */
+            transform: scale(1.05); /* Efek pembesaran saat hover */
+        }
+        
+        .scroll-btn:focus {
+            outline: none; /* Hilangkan outline saat tombol di-klik */
+        }        
+        
+
+        .product-showcase {
+            padding: 60px 20px;
+            background-color: var(--secondary-blue);
+        }
+        
+        .product-showcase h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: var(--primary-dark-blue);
+        }
+        
+        .product-carousel {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+        
+        .product-wrapper {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 20px;
+        }
+        
+        .product-wrapper::-webkit-scrollbar {
+            display: none; /* Hide scrollbar for WebKit browsers */
+        }
+        
+        .product-item {
+            flex: 0 0 auto;
+            width: 200px; /* Ubah ukuran maksimal produk */
+            background-color: var(--text-light);
+            border: 1px solid var(--primary-light-blue);
+            padding: 15px; /* Sesuaikan padding agar lebih seimbang */
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-right: 15px; /* Kurangi margin antar produk */
+        }
+        
+        .product-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .product-item img {
+            width: 100%;
+            height: 150px; /* Sesuaikan tinggi gambar */
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .product-item h3 {
+            margin: 10px 0;
+            color: var(--primary-dark-blue);
+            font-size: 1em; /* Kurangi ukuran font judul */
+        }
+        
+        .product-item p {
+            color: var(--accent-orange);
+            font-weight: bold;
+            font-size: 1em; /* Kurangi ukuran font harga */
+            margin: 10px 0;
+        }
+        
+        .product-item .btn {
+            display: inline-block;
+            padding: 8px 16px; /* Sesuaikan ukuran tombol */
+            background-color: var(--primary-dark-blue);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        .product-item .btn:hover {
+            background-color: var(--accent-orange);
+            transform: scale(1.05);
+        }
+        
+        .product-item .rating {
+            color: gold;
+            font-size: 1em; /* Sesuaikan ukuran bintang rating */
+            margin: 10px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .product-item {
+                width: 150px; /* Ubah ukuran produk pada layar yang lebih kecil */
+            }
+            .product-item img {
+                height: 120px; /* Sesuaikan tinggi gambar pada layar kecil */
+            }
+        }
+        
+
+        .features {
+            padding: 60px 20px;
+            background-color: var(--background-light);
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 40px;
+        }
+
+        .feature-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            background-color: var(--primary-dark-blue);
+            color: var(--text-light);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            width: 200px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .feature-item i {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: var(--accent-orange);
+        }
+
+        .btn-detail-info {
+            background-color: #ff6b00;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-detail-info:hover {
+            background-color: #ff8700;
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Testimonial Styles */
+           .testimonials {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 10px 20px;
+        }
+
+        .testimonials h3 {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 2.5em;
+            margin-bottom: 40px;
+        }
+
+        .testimonial-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial-item {
+            flex: 0 0 100%;
+            max-width: 300px;
+            margin: 0 15px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .testimonial-item img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        .testimonial-item p {
+            color: var(--text-color);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-item h4 {
+            color: var(--primary-color);
+            font-size: 1.1em;
+        }
+
+        .dots-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: #ccc;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background-color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .testimonial-item {
+                max-width: calc(100% - 30px);
+            }
+        }
+        
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1;
+        }
+        
+        .carousel-prev {
+            left: 10px;
+        }
+        
+        .carousel-next {
+            right: 10px;
+        }
+        
+        .carousel-nav i {
+            font-size: 1.5em;
+        }
+        
+
+        /* FAQ Styles */
+        .faq {
+            padding: 20px 20px;
+        }
+
+        .faq-item {
+            margin-bottom: 30px;
+        }
+
+        .faq-item h3 {
+            color: var(--primary-dark-blue);
+            margin-bottom: 10px;
+        }
+        .more-faq-link {
+            display: inline-flex;
+            align-items: center;
+            font-size: 1rem;
+            color: #2C3E50; /* Warna link */
+            text-decoration: none;
+            transition: color 0.3s ease, transform 0.3s ease;
+            font-weight: bold;
+            margin-top: 0px;
+        }
+        
+        .more-faq-link i {
+            margin-left: 8px;
+            font-size: 1rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .more-faq-link:hover {
+            color: #0056b3; /* Warna saat hover */
+            transform: scale(1.05); /* Animasi memperbesar saat hover */
+        }
+        
+        .more-faq-link:hover i {
+            transform: translateX(5px); /* Animasi ikon bergerak ke kanan */
+        }
+        
+
+        /* Blog Tips Styles */
+        .blog-tips {
+            background-color: var(--background-light);
+            padding: 60px 20px;
+        }
+
+        .tip-item {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .tip-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .tip-item h3, .tip-item p {
+            padding: 0 20px;
+        }
+
+        .read-more {
+            display: inline-block;
+            margin: 10px 20px 20px;
+            color: var(--primary-dark-blue);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Newsletter Styles */
+        .newsletter {
+            background: linear-gradient(135deg, var(--primary-light-blue), var(--primary-dark-blue));
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: background 0.3s ease;
+        }
+
+        .newsletter h2 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .newsletter p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        .newsletter form {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .newsletter input[type="email"] {
+            padding: 15px 0px;
+            width: 300px;
+            border: none;
+            border-radius: 5px 0 0 5px; 
+            font-size: 1em;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .newsletter input[type="email"]:focus {
+            outline: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .newsletter button {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #9cba9e, #6b8e23); /* Gradasi dari sage green ke olive */
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .newsletter button:hover {
+            background: linear-gradient(135deg, #6b8e23, #9cba9e); /* Gradasi terbalik saat hover */
+            transform: translateY(-2px);
+        }
+
+        .newsletter button i {
+            margin-left: 10px;
+        }
+
+        @media screen and (max-width: 768px) {
+            .newsletter form {
+                flex-direction: column;
+            }
+
+            .newsletter input[type="email"], .newsletter button {
+                width: 100%;
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+        }
+
+        
+        /* Tambahkan gaya ini untuk tombol scroll */
+        .scroll-button {
+            position: fixed;
+            right: 30px;
+            bottom: 30px;
+            z-index: 999; /* Pastikan z-index cukup tinggi agar tombol berada di atas elemen lainnya */
+            padding: 10px 20px;
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+            transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+
+        .scroll-button:hover {
+            background-color: var(--highlight-orange);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(230, 74, 25, 0.4);
+        }
+
+        .scroll-button:active {
+            transform: translateY(2px);
+            box-shadow: 0 4px 10px rgba(255, 87, 34, 0.4);
+        }
+
+
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--text-light);
+            padding: 40px 20px; /* Tambah padding untuk ruang yang lebih luas */
+            text-align: center;
+            position: relative; /* Menjaga agar shadow terlihat dengan benar */
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8); /* Shadow lebih halus */
+            border-top: 1px solid var(--primary-dark-blue); /* Garis tipis di atas footer */
+        }
+        
+        footer .social-media {
+            margin-bottom: 20px;
+        }
+        
+        footer .social-media a {
+            color: var(--text-light);
+            margin: 0 15px; /* Tambah jarak antar ikon */
+            font-size: 1.8em; /* Ukuran ikon lebih besar */
+            transition: color 0.3s;
+        }
+        
+        footer .social-media a:hover {
+            color: var(--primary-light-blue);
+        }
+        
+        footer .footer-info {
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+        
+        footer .footer-info p {
+            margin: 10px 0; /* Jarak antara paragraf dan elemen lain */
+        }
+        
+        footer .footer-info a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+            font-weight: bold; /* Menonjolkan link */
+        }
+        
+        footer .footer-info a:hover {
+            color: var(--accent-orange);
+        }
+        
+        @media (max-width: 768px) {
+            footer .social-media a {
+                margin: 0 8px; /* Mengurangi jarak antar ikon di layar kecil */
+                font-size: 1.5em; /* Menyesuaikan ukuran ikon di layar kecil */
+            }
+        }
+        
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--primary-light-blue);
+            color: var(--text-light);
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5em;
+            transition: background-color 0.3s;
+            z-index: 1;
+        }
+        
+        .carousel-btn:hover {
+            background-color: var(--primary-dark-blue);
+        }
+        
+        .prev-btn {
+            left: 10px;
+        }
+        
+        .next-btn {
+            right: 10px;
+        }
+        
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul class="navbar" id="navbar">
+                <li><a href="index.html"><i class="fas fa-home"></i> Beranda</a></li>
+                <li><a href="search.html"><i class="fas fa-store"></i> Produk</a></li>
+                <li><a href="#"><i class="fas fa-info-circle"></i> Tentang</a></li>
+                <li><a href="#"><i class="fas fa-phone"></i> Kontak</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+        </nav>
+    </header>
+
+
+    <section class="hero">
+        <div class="hero-slideshow">
+            <img src="img/cat1.jpg" alt="Slide 1" class="active" loading="lazy">
+            <img src="img/cat2.jpg" alt="Slide 2">
+            <img src="img/cat3.jpg" alt="Slide 3">
+            <img src="img/cat4.jpg" alt="Slide 4">
+            <img src="img/cat5.jpg" alt="Slide 5">
+            <img src="img/cat6.jpg" alt="Slide 6">
+            <img src="img/cat7.jpg" alt="Slide 7">
+            <img src="img/cat8.jpg" alt="Slide 8">
+            <img src="img/cat9.jpg" alt="Slide 9">
+            <img src="img/cat10.jpg" alt="Slide 10">
+        </div>
+        <div class="hero-content">
+            <h1>Temukan Pakan Kucing Terbaik </h1>
+            <p>Pilih dari berbagai merek dan rasa untuk memenuhi kebutuhan kucing Anda.</p>
+            <a href="search.html " class="hero-btn">Jelajahi</a>
+        </div>
+    </section>
+    <div class="deskripsi">
+        <h3>Pakan Terbaik untuk Kucing Kesayangan Anda</h3>
+        <p>Kami menyediakan beragam pilihan pakan kucing berkualitas tinggi untuk segala usia, 
+           dengan variasi rasa yang disukai kucing Anda. Pilih yang terbaik untuk kesehatan dan 
+           kebahagiaan peliharaan kesayangan Anda 
+           <span class="cat-icon">
+               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="24" height="24">
+                   <path fill="currentColor" d="M290.59 192c-20.18 0-106.82 1.98-162.59 85.95V192c0-52.94-43.06-96-96-96-17.67 0-32 14.33-32 32s14.33 32 32 32c17.64 0 32 14.36 32 32v256c0 35.3 28.7 64 64 64h176c8.84 0 16-7.16 16-16v-16c0-17.67-14.33-32-32-32h-32l128-96v144c0 8.84 7.16 16 16 16h32c8.84 0 16-7.16 16-16V289.86c-10.29 2.67-20.89 4.54-32 4.54-61.81 0-113.52-44.05-125.41-102.4zM448 96h-64l-64-64v134.4c0 53.02 42.98 96 96 96s96-42.98 96-96V32l-64 64zm-72 80c-8.84 0-16-7.16-16-16s7.16-16 16-16 16 7.16 16 16-7.16 16-16 16zm80 0c-8.84 0-16-7.16-16-16s7.16-16 16-16 16 7.16 16 16-7.16 16-16 16z"/>
+               </svg>
+           </span>
+        </p>
+        <button class="scroll-btn" onclick="scrollToSection()">&#x2193; Lihat Produk</button>
+    </div>
+
+    <section class="product-showcase" id="produk-terbaru">
+        <h2>Produk Terbaru</h2>
+        <!-- Konten produk -->
+        <div class="product-carousel">
+            <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+            <div class="product-wrapper">
+                <div class="product-item">
+                    <img src="img/produk1.jpg" alt="Produk 1">
+                    <h3>Royal Canin</h3>
+                    <p>Rp 100.000</p>
+                    <div class="rating">★★★★☆</div>
+                    <a href="detail.html" class="btn">Detail Info</a>
+                </div>
+                <div class="product-item">
+                    <img src="img/produk2.jpg" alt="Produk 2">
+                    <h3>Origin</h3>
+                    <p>Rp 150.000</p>
+                    <div class="rating">★★★★★</div>
+                    <a href="#" class="btn">Detail Info</a>
+                </div>
+                <div class="product-item">
+                    <img src="img/produk3.jpg" alt="Produk 3">
+                    <h3>Proplan</h3>
+                    <p>Rp 155.000</p>
+                    <div class="rating">★★★★☆</div>
+                    <a href="#" class="btn">Detail Info</a>
+                </div>
+                <div class="product-item">
+                    <img src="img/produk4.jpg" alt="Produk 4">
+                    <h3>Happy Cat</h3>
+                    <p>Rp 150.000</p>
+                    <div class="rating">★★★★★</div>
+                    <a href="#" class="btn">Detail Info</a>
+                </div>
+                <div class="product-item">
+                    <img src="img/produk5.jpg" alt="Produk 5">
+                    <h3>Proplan</h3>
+                    <p>Rp 100.000</p>
+                    <div class="rating">★★★★☆</div>
+                    <a href="#" class="btn">Detail Info</a>
+                </div>
+                <div class="product-item">
+                    <img src="img/produk6.jpg" alt="Produk 6">
+                    <h3>Whiskas</h3>
+                    <p>Rp 150.000</p>
+                    <div class="rating">★★★★★</div>
+                    <a href="#" class="btn">Detail Info</a>
+                </div>
+                <div class="product-item">
+                    <img src="img/produk7.jpg" alt="Produk 7">
+                    <h3>Equilibrio</h3>
+                    <p>Rp 100.000</p>
+                    <div class="rating">★★★★☆</div>
+                    <a href="#" class="btn">Detail Info</a>
+                </div>
+                <div class="product-item">
+                    <img src="img/produk8.jpg" alt="Produk 8">
+                    <h3>Nature Bridge</h3>
+                    <p>Rp 150.000</p>
+                    <div class="rating">★★★★★</div>
+                    <a href="#" class="btn">Detail Info</a>
+                </div>
+                <div class="product-item">
+                    <img src="img/produk9.jpg" alt="Produk 1">
+                    <h3>Nature Bridge</h3>
+                    <p>Rp 100.000</p>
+                    <div class="rating">★★★★☆</div>
+                    <a href="#" class="btn">Detail Info</a>
+                </div>
+                <div class="product-item">
+                    <img src="img/produk10.jpg" alt="Produk 2">
+                    <h3>Royal Canin</h3>
+                    <p>Rp 150.000</p>
+                    <div class="rating">★★★★★</div>
+                    <a href="#" class="btn">Detail Info</a>
+                </div>
+                <!-- Tambahkan lebih banyak item produk di sini -->
+            </div>
+            <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>Fitur Utama</h2>
+        <div class="feature-grid">
+            <div class="feature-item">
+                <i class="fas fa-star"></i>
+                <h3>Rating Tinggi</h3>
+                <p>Produk kami memiliki rating terbaik dari pengguna.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-dollar-sign"></i>
+                <h3>Harga Terjangkau</h3>
+                <p>Dapatkan pakan berkualitas dengan harga terbaik.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-shipping-fast"></i>
+                <h3>Pengiriman Cepat</h3>
+                <p>Pengiriman dalam waktu 1-3 hari kerja.</p>
+            </div>
+        </div>
+
+         <!-- Testimonial Section -->
+    <section class="testimonials">
+        <h3>Apa Kata Pelanggan Kami</h3>
+        <div class="testimonial-container">
+            <div class="testimonial-track" id="testimonialTrack">
+                <div class="testimonial-item">
+                    <img src="img/user1.jpg" alt="User 1">
+                    <p>"Kucing saya sangat menyukai pakan ini. Bulunya jadi lebih berkilau!"</p>
+                    <h4>Ani Sulistyowati</h4>
+                </div>
+                <div class="testimonial-item">
+                    <img src="img/user2.avif" alt="User 2">
+                    <p>"Pelayanan cepat dan produk selalu fresh. Recommended!"</p>
+                    <h4>Budi Santoso</h4>
+                </div>
+                <div class="testimonial-item">
+                    <img src="img/user3.avif" alt="User 3">
+                    <p>"Harga terjangkau untuk kualitas pakan yang sangat baik. Recommended!"</p>
+                    <h4>Citra Nurina</h4>
+                </div>
+                <div class="testimonial-item">
+                    <img src="img/user4.jpg" alt="User 4">
+                    <p>"Pengiriman cepat dan produk selalu dalam kondisi baik. Terima kasih!"</p>
+                    <h4>Andi Pratama</h4>
+                </div>
+                <div class="testimonial-item">
+                    <img src="img/user1.jpg" alt="User 1">
+                    <p>"Kucing saya sangat menyukai pakan ini. Bulunya jadi lebih berkilau!"</p>
+                    <h4>Ani Sulistyowati</h4>
+                </div>
+                <div class="testimonial-item">
+                    <img src="img/user2.avif" alt="User 2">
+                    <p>"Pelayanan cepat dan produk selalu fresh. Recommended!"</p>
+                    <h4>Budi Santoso</h4>
+                </div>
+                <div class="testimonial-item">
+                    <img src="img/user3.avif" alt="User 3">
+                    <p>"Harga terjangkau untuk kualitas pakan yang sangat baik. Recommended!"</p>
+                    <h4>Citra Nurina</h4>
+                </div>
+                <div class="testimonial-item">
+                    <img src="img/user4.jpg" alt="User 4">
+                    <p>"Pengiriman cepat dan produk selalu dalam kondisi baik. Terima kasih!"</p>
+                    <h4>Andi Pratama</h4>
+                </div>
+            </div>
+        </div>
+        <div class="dots-container" id="dotsContainer"></div>
+    </section>
+
+        <!-- FAQ Section -->
+        <section class="faq">
+            <h2>Pertanyaan yang Sering Diajukan</h2>
+            <div class="faq-item">
+                <h3><i class="fas fa-question-circle"></i> Bagaimana memilih pakan yang tepat untuk kucing saya?</h3>
+                <p>Pilih pakan berdasarkan usia, berat badan, dan kondisi kesehatan kucing Anda. Konsultasikan dengan dokter hewan untuk rekomendasi terbaik.</p>
+            </div>
+            <div class="faq-item">
+                <h3><i class="fas fa-question-circle"></i> Berapa kali sehari saya harus memberi makan kucing saya?</h3>
+                <p>Kucing dewasa umumnya diberi makan 2-3 kali sehari, sementara anak kucing mungkin memerlukan makan lebih sering.</p>
+            </div>
+            <!-- Tambahkan lebih banyak FAQ di sini -->
+            <a href="faq.html" class="more-faq-link">
+                Baca lebih banyak pertanyaan di sini 
+                <i class="fas fa-arrow-right"></i>
+            </a>            
+        </section> 
+
+        <!-- Blog Tips Section -->
+        <section class="blog-tips">
+            <h2>Tips Perawatan Kucing</h2>
+            <div class="tip-item">
+                <img src="img/grooming.jpg" alt="Grooming Tip">
+                <h3><i class="fas fa-paw"></i> Pentingnya Grooming Rutin</h3>
+                <p>Grooming rutin tidak hanya membuat kucing Anda tampak cantik, tetapi juga membantu kesehatan kulitnya.</p>
+                <a href="tips.html" class="read-more">Baca Selengkapnya</a>
+            </div>
+            <div class="tip-item">
+                <img src="img/nutrition.jpg" alt="Nutrisi Tip">
+                <h3><i class="fas fa-paw"></i> Nutrisi yang Tepat untuk Kucing</h3>
+                <p>Memberikan makanan yang tepat membantu kucing Anda tetap sehat dan penuh energi.</p>
+                <a href="#" class="read-more">Baca Selengkapnya</a>
+            </div>
+            
+            <div class="tip-item">
+                <img src="img/kebersihan.jpg" alt="Hygiene Tip">
+                <h3><i class="fas fa-paw"></i> Kebersihan Kucing</h3>
+                <p>Menjaga kebersihan lingkungan kucing sangat penting untuk kesehatannya secara keseluruhan.</p>
+                <a href="#" class="read-more">Baca Selengkapnya</a>
+            </div>
+            
+            <div class="tip-item">
+                <img src="img/fisik.jpg" alt="Exercise Tip">
+                <h3><i class="fas fa-paw"></i> Pentingnya Aktivitas Fisik</h3>
+                <p>Aktivitas fisik rutin membantu menjaga kesehatan tubuh dan mental kucing Anda.</p>
+                <a href="#" class="read-more">Baca Selengkapnya</a>
+            </div>
+            <!-- Tambahkan lebih banyak tip di sini -->
+        </section>
+
+        <!-- Newsletter Signup -->
+        <section class="newsletter">
+            <h2><i class="fas fa-envelope"></i> Dapatkan Update Terbaru</h2>
+            <p>Daftar untuk mendapatkan tips perawatan kucing dan penawaran eksklusif.</p>
+            <form>
+                <input type="email" placeholder="  Masukkan email Anda">
+                <button type="submit"><i class="fas fa-paper-plane"></i> Berlangganan</button>
+            </form>
+        </section>
+
+
+        <!-- Tombol Scroll ke Atas -->
+        <button class="scroll-button" onclick="scrollToTop()">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+
+        <script>
+            // Fungsi untuk scroll ke atas
+            function scrollToTop() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        </script>
+        
+    </section>
+
+    <footer>
+        <div class="social-media">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <div class="footer-info">
+            <p>&copy; 2024 Rekomendasi Pakan Kucing. All Rights Reserved.</p>
+            <a href="#">Kebijakan Privasi</a> | <a href="#">Syarat dan Ketentuan</a>
+        </div>
+    </footer>
+
+    <script>
+        
+        // Hamburger menu
+    function toggleMenu() {
+        const navbar = document.getElementById('navbar');
+        navbar.classList.toggle('active');
+    }
+
+    // Menambahkan event listener untuk menutup menu saat item menu diklik (opsional, tetapi meningkatkan user experience)
+    document.addEventListener('DOMContentLoaded', function() {
+        const navItems = document.querySelectorAll('.navbar a');
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const navbar = document.getElementById('navbar');
+                if (window.innerWidth <= 768) {
+                    navbar.classList.remove('active');
+                }
+            });
+        });
+    });
+
+        // Hero Slideshow
+        const slides = document.querySelectorAll('.hero-slideshow img');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        setInterval(nextSlide, 3000);
+
+        //scroll ke produk terbaru 
+        function scrollToSection() {
+            const produkTerbaru = document.getElementById("produk-terbaru");
+            produkTerbaru.scrollIntoView({ behavior: 'smooth' });
+        }
+
+
+        //testimoni
+        document.addEventListener('DOMContentLoaded', function() {
+            const track = document.getElementById('testimonialTrack');
+            const items = track.getElementsByClassName('testimonial-item');
+            const dotsContainer = document.getElementById('dotsContainer');
+
+            let currentIndex = 0;
+
+            // Create dots
+            for (let i = 0; i < items.length; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+
+            const dots = dotsContainer.getElementsByClassName('dot');
+
+            function updateCarousel() {
+                const itemWidth = items[0].offsetWidth;
+                track.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
+                
+                // Update dots
+                Array.from(dots).forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentIndex);
+                });
+            }
+
+            function goToSlide(index) {
+                currentIndex = index;
+                updateCarousel();
+            }
+
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % items.length;
+                updateCarousel();
+            }
+
+            // Initialize carousel
+            updateCarousel();
+
+            // Auto-play functionality
+            setInterval(nextSlide, 5000); // Change slide every 5 seconds
+
+            // Pause auto-play on hover
+            track.addEventListener('mouseenter', () => clearInterval(intervalId));
+            track.addEventListener('mouseleave', () => intervalId = setInterval(nextSlide, 5000));
+        });
+
+
+        // Product Carousel
+        document.querySelector('.prev-btn').addEventListener('click', () => {
+            document.querySelector('.product-wrapper').scrollBy({
+                left: -300, // Sesuaikan dengan lebar produk
+                behavior: 'smooth'
+            });
+        });
+
+        document.querySelector('.next-btn').addEventListener('click', () => {
+            document.querySelector('.product-wrapper').scrollBy({
+                left: 300, // Sesuaikan dengan lebar produk
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
